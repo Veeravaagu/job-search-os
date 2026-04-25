@@ -11,7 +11,17 @@ Every bullet must follow `X -> Y1 -> Y2 -> Z`.
 - Y2: system or business significance, including who or what benefits and at what scope.
 - Z: tools/technologies only when absent from X and signal-bearing.
 
-If Y1 or Y2 is missing, mark the bullet incomplete.
+Project bullets:
+
+- X must include problem or objective context.
+- Y1 must reflect the action taken.
+- Y2 must reflect the outcome or impact.
+
+Work experience bullets:
+
+- Use `X -> Y1 -> Y2 -> Z` without explicit problem framing.
+
+If Y1 or Y2 is missing, rewrite the bullet in STAR format or merge with other complete bullet if necessary.
 
 ## Writing Rules
 
