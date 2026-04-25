@@ -11,6 +11,17 @@ Every bullet must follow `X -> Y1 -> Y2 -> Z`.
 - Y2: system or business significance, including who or what benefits and at what scope.
 - Z: tools/technologies only when absent from X and signal-bearing.
 
+## Tool Placement
+
+- Prefer tools inside X or Y when natural.
+- Add tools as `, using <tools>` only if they add new signal.
+- Drop tools if redundant or already implied.
+
+## Y2 Precision
+
+- Y2 must anchor scope: users, system, team, or workload.
+- If Y2 requires explanation, rewrite or drop.
+
 Project bullets:
 
 - X must include problem or objective context.
@@ -28,7 +39,7 @@ If Y1 or Y2 is missing, rewrite the bullet in STAR format or merge with other co
 - Start with a strong action verb.
 - Use past tense.
 - Keep one core signal per bullet.
-- Target 25-35 words.
+- Target 25–30 words; exceed only if needed for metric or context clarity.
 - Remove filler words.
 - Avoid repetition across bullets.
 - Use adjectives only with evidence.
@@ -47,6 +58,9 @@ Valid metric types:
 Metric rules:
 
 - Use only specific, defensible metrics tied to the action.
+- Include a metric only if it adds scale or credibility.
+- A weak or meaningless metric is worse than none.
+- Do not reuse the same metric across multiple bullets.
 - Do not fabricate numbers.
 - If no metric exists, use scale or system detail.
 - Never insert fake % improvements.
@@ -76,6 +90,11 @@ Every bullet must answer:
 - Who or what system benefited?
 
 Rewrite or drop bullets with unclear value.
+
+## Defensibility
+
+- Each bullet must be defensible as necessary and non-redundant.
+- If its removal does not reduce signal, drop it.
 
 ## Debugging
 
