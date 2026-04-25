@@ -1,0 +1,53 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Generated resume exports, unless intentionally force-added
+*.pdf
+*.docx
+
+# Local-only sensitive job-search material
+data/private/*
+!data/private/.gitkeep
+outputs/private/*
+!outputs/private/.gitkeep
+
+# Downloaded LinkedIn profiles
+**/linkedin-profiles/
+**/linkedin-profile*
+**/*LinkedIn*.pdf
+**/*linkedin*.pdf
+
+# Private company/person research drafts
+**/*private-research*
+**/*research-private*
+**/*private-notes*
+
+# Local Claude/Codex cache files
+.claude/cache/
+.claude/tmp/
+.codex/cache/
+.codex/tmp/
+.codex/sessions/
+
