@@ -16,16 +16,23 @@ Group into:
 - Strong signal.
 - Nice-to-have.
 
-## Coverage Table
+## JD Coverage Enforcement
 
-Build mapping:
+- Build explicit coverage table before selecting bullets.
+- Complete JD coverage mapping before selecting or generating bullets.
+- Coverage must include BOTH:
+  - Responsibilities.
+  - Requirements.
+- Every JD item must be addressed; do not skip minor requirements.
+- Every Must-have requirement must be covered by at least one bullet or explicitly marked as gap.
 
-- JD requirement.
-- Resume match.
-- Match quality: strong, weak, none.
+Coverage table columns:
+
+- JD Item.
+- Resume Match.
+- Match Quality: strong, weak, none.
 - Status: covered, gap.
-
-Cover responsibilities and requirements.
+- Gap Type: hard, soft, false when applicable.
 
 ## Mapping
 
@@ -34,13 +41,16 @@ For each JD requirement:
 - Map matching bullets from master resume.
 - If no direct match, map closest truthful equivalent or mark as gap.
 
-## Gap Types
+## Gap Classification
 
-- Hard gap: no related experience.
-- Soft gap: adjacent experience.
-- False gap: experience exists but is not surfaced.
-
-For false gaps, ask where it was used before marking as gap.
+- Classify gaps as:
+  - Hard: no related experience.
+  - Soft: adjacent experience.
+  - False: experience exists but is not surfaced.
+- Before marking any gap:
+  - Check whether it may be a false gap.
+  - Ask user for missing context when needed.
+- Do not classify as gap until false-gap check is complete.
 
 ## Gap Handling
 
@@ -53,7 +63,19 @@ Never claim experience that does not exist.
 
 ## Fit Threshold
 
-- If <70% of Must-have requirements are covered, flag low fit and ask before proceeding.
+- Calculate fit based on Must-have coverage.
+- If <70–75% of Must-have requirements are covered:
+  - Flag low fit.
+  - Ask user before proceeding.
+
+## Requirement Priority
+
+- Must-have requirements take priority over Strong and Nice-to-have requirements.
+
+## Sponsorship
+
+- Detect and flag sponsorship requirements in JD.
+- Ensure resume aligns if applicable.
 
 ## Reframing
 
@@ -82,6 +104,11 @@ Include environment details only when JD signals:
 - Prefer strongest signals.
 - Avoid redundancy.
 - Use no fixed bullet count per role.
+
+## Relevance Strictness
+
+- Every bullet must map to a JD requirement.
+- Drop any bullet that does not answer a JD signal.
 
 ## Project Selection
 

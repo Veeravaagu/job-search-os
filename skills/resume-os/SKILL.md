@@ -14,6 +14,7 @@ Detect intent, load only required files, and state both before work.
 3. Bullet writing/debugging
 4. Resume debugging/rule improvement
 5. External learning from recruiter advice
+6. Resume output formatting / LaTeX validation
 
 ## Context Loading
 
@@ -22,6 +23,7 @@ Detect intent, load only required files, and state both before work.
 - Bullet writing/debugging: read `contexts/bullet-writing.md`, `data/stable-rules.md`.
 - Resume debugging/rule improvement: read `contexts/resume-debugging.md`, `contexts/bullet-writing.md`, `data/stable-rules.md`; optionally read `data/experimental-rules.md`.
 - External learning: read `contexts/external-learning.md`, `data/stable-rules.md`, `data/experimental-rules.md`, `data/learning-log.md`.
+- Resume output formatting / LaTeX validation: read `contexts/output-formatting.md`, `references/latex-template.tex`, `assets/contact-info.template.json`; run `scripts/validate_latex.py` and `scripts/compile_resume.sh` when compiling output.
 
 Do not load logs, archives, outputs, README, or docs unless the user explicitly asks.
 
