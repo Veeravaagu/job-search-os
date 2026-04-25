@@ -1,132 +1,192 @@
 # Tailoring
 
-## JD Parsing
+Tailoring surfaces the right signal from what exists. Never fabricate experience.
 
-Extract from JD:
+## 10-Step Workflow (Execute in Order)
 
-- Required skills.
-- Preferred skills.
-- Core responsibilities.
-- Domain/context: backend, ML, infra, or equivalent.
-- Industry.
+### Step 1: Read Full JD
+Extract from BOTH responsibilities AND requirements sections:
+- Required skills
+- Preferred skills
+- Core responsibilities (what the person does day-to-day)
+- Domain/context
+- Industry
 
-Group into:
+### Step 2: Run Coverage Table
+Print table with these exact columns before building:
 
-- Must-have.
-- Strong signal.
-- Nice-to-have.
+| JD Item | Resume Match | Quality | Addressed |
 
-## JD Coverage Enforcement
+Rules:
+- Every line from responsibilities AND requirements gets a row
+- Quality: Strong / Weak / None
+- Addressed: Yes / No
+- Classify all gaps: Hard / Soft / False
+- Flag sponsorship requirements if present
 
-- Build explicit coverage table before selecting bullets.
-- Complete JD coverage mapping before selecting or generating bullets.
-- Coverage must include BOTH:
-  - Responsibilities.
-  - Requirements.
-- Every JD item must be addressed; do not skip minor requirements.
-- Every Must-have requirement must be covered by at least one bullet or explicitly marked as gap.
+**Gap Classification:**
+- **Hard gap**: No related experience, cannot truthfully reframe
+- **Soft gap**: Adjacent experience that transfers, reframe existing bullets
+- **False gap**: Experience exists but not visible in master resume - ASK candidate where they used it before marking as gap
 
-Coverage table columns:
+Never skip false gap check. Ask: "Do you have experience with [X] that's not in your master resume?"
 
-- JD Item.
-- Resume Match.
-- Match Quality: strong, weak, none.
-- Status: covered, gap.
-- Gap Type: hard, soft, false when applicable.
+### Step 3: Check Fit Zone
+Calculate fit: (Must-have items addressed / Total must-have items) × 100
 
-## Mapping
+- If <70%: Flag low fit, ask user before proceeding
+- If 70-75%: Proceed with gap bridge suggestions
+- If >75%: Proceed to build
 
-For each JD requirement:
+### Step 4: Select Content
+From master resume, select only roles and projects that directly answer the JD's hiring question.
 
-- Map matching bullets from master resume.
-- If no direct match, map closest truthful equivalent or mark as gap.
+Test for every piece of content: **Does this reduce hiring risk for this specific role?**
 
-## Gap Classification
+- If bullet doesn't answer something the JD asks → cut it
+- If project doesn't add signal work experience already covers → cut it
+- If 2 bullets prove the same thing → keep stronger one, cut weaker
 
-- Classify gaps as:
-  - Hard: no related experience.
-  - Soft: adjacent experience.
-  - False: experience exists but is not surfaced.
-- Before marking any gap:
-  - Check whether it may be a false gap.
-  - Ask user for missing context when needed.
-- Do not classify as gap until false-gap check is complete.
+**Bullet Count:**
+No fixed limit. Driven entirely by JD coverage:
+- If bullet covers unique JD item → keep
+- If bullet redundant with another → cut weaker one
+- Target: Every JD item covered by at least one bullet
 
-## Gap Handling
+### Step 5: Order Content
+**Between roles/projects:** Latest to oldest (always)
 
-Classify gaps:
+**Within each role:** Most relevant bullet to this JD first, least relevant last
 
-- Hard gap: no related experience; do not fabricate.
-- Soft gap: adjacent experience; reframe truthfully.
+Recruiter reads top to bottom - most important signal must land in first 2 seconds of each section.
 
-Never claim experience that does not exist.
+### Step 6: Reframe Bullets for This JD
+Same work, different framing depending on what role needs.
 
-## Fit Threshold
+For each bullet ask:
+- Is this framed in hiring manager's vocabulary?
+- If JD says "observability" and bullet says "structured logging" - do they match?
+- Does ordering emphasize what this JD cares about most?
 
-- Calculate fit based on Must-have coverage.
-- If <70–75% of Must-have requirements are covered:
-  - Flag low fit.
-  - Ask user before proceeding.
+Apply X → Y1 → Y2 → Z structure (see bullet-writing.md).
 
-## Requirement Priority
+### Step 7: Check for Bridgeable Gaps
+If hard gap exists AND:
+- Gap matters for the role (Must-have or Strong Signal)
+- Addressable with small project (<8 hours work)
 
-- Must-have requirements take priority over Strong and Nice-to-have requirements.
+Then:
+1. Suggest specific build prompt
+2. Write bullets as if completed
+3. Tell user to build it, then include it
 
-## Sponsorship
+Only for gaps that genuinely reduce hiring risk and can be honestly bridged.
 
-- Detect and flag sponsorship requirements in JD.
-- Ensure resume aligns if applicable.
+### Step 8: Build Skills Section Last
+**Strict index of what appears in bullets above. Nothing extra.**
 
-## Reframing
+Process:
+1. Extract every tool/tech/framework from selected bullets
+2. Group into subheadings matching JD vocabulary where possible
+3. List alphabetically within subheadings
+4. Verify: every item listed appears in at least one bullet
 
-- Use JD terminology when truthful.
-- Translate existing experience into hiring-manager language.
+Never pad with skills not proven in bullets.
 
-## Context Inclusion
+### Step 9: Compile and Verify
+Follow output-formatting.md requirements:
+- Compile twice with pdflatex
+- Extract text with pdftotext
+- Run all validation checks (see output-formatting.md)
+- Fix any issues before sending
 
-Include environment details only when JD signals:
+### Step 10: Deliver
+Present:
+- Coverage table (for transparency)
+- Generated PDF
+- Any gap bridge suggestions (if applicable)
 
-- Team size.
-- Ownership.
-- Scale.
-- Company stage.
-- Project scope.
+Never explain reasoning unless asked.
 
-## Gap Bridging
+## Content Selection Principles
 
-- For important gaps, suggest a small, buildable project.
-- Do not include as experience unless user confirms completion.
+**Relevance Strictness:**
+- Every bullet must map to a JD requirement or responsibility
+- Drop any bullet that doesn't answer a JD signal
+- Drop any bullet that would be unclear to the hiring manager
 
-## Bullet Selection
+**What "Maps to JD" Actually Means:**
 
-- Include only bullets that map to JD requirements.
-- Drop unrelated work, projects or bullets.
-- Prefer strongest signals.
-- Avoid redundancy.
-- Use no fixed bullet count per role.
+A bullet maps to the JD only if it demonstrates one of these:
+1. **Explicit skill match**: JD says "Python", bullet shows Python work
+2. **Responsibility match**: JD says "execute rotational assignments", bullet shows executing diverse assignments
+3. **Competency match**: JD says "analytical problem-solving", bullet shows debugging methodology or constraint-driven design
+4. **Domain match**: JD is hardware engineering, bullet shows embedded systems work
 
-## Relevance Strictness
+**What does NOT map:**
+- Implementation details of unrelated domains (JD wants engineering principles, bullet shows ML hyperparameter tuning)
+- Standard practices presented as achievements (JD wants problem-solving, bullet says "maintained documentation" or "added linting")
+- Feature lists without problem-solving (JD wants analytical thinking, bullet says "built file upload")
+- Storytelling about impact (JD wants facts, bullet says "the primary surface that distinguished...")
 
-- Every bullet must map to a JD requirement.
-- Drop any bullet that does not answer a JD signal.
+**Test every bullet:**
+- Does this bullet prove I can do what the JD asks for?
+- Would a hiring manager read this and think "this person has solved our type of problem before"?
+- Is this bullet showing HOW I think, or just WHAT I built?
 
-## Project Selection
+If bullet only shows "what I built" without demonstrating thinking/methodology/principles → cut it.
 
-- Include projects only when they add a missing JD signal.
-- Drop projects when the same signal is covered in work experience.
+**Examples of bullets that should be CUT despite being technically accurate:**
 
-## Skills Section
+For an ELDP/rotational engineering program JD:
+- ❌ "Maintained technical documentation covering API contracts" - expected job duty, not distinctive problem-solving
+- ❌ "Contributed linting to the CI pipeline" - standard practice, not analytical thinking
+- ❌ "Built drag-and-drop file upload with S3" - feature implementation, doesn't show engineering principles
+- ❌ "Built a Random Forest classifier with GridSearchCV achieving 72% accuracy" - ML workflow, not engineering methodology
+- ❌ "Structured OpenAI prompts with memory summaries" - implementation detail of unrelated domain
 
-- Include only skills that appear in selected bullets.
-- Skills must be proven, not listed.
+For same ELDP JD, bullets that SHOULD KEEP:
+- ✅ "Designed a storage abstraction layer supporting JSON to PostgreSQL migration with 0 downstream service changes" - shows isolation of concerns, architectural thinking
+- ✅ "Diagnosed a silent buffer page overwrite defect isolated over 1-2 days by instrumenting the buffer manager" - shows debugging methodology, analytical persistence
+- ✅ "Developed embedded C software on Arduino reducing hole-drilling time 25%" - hardware engineering, measurable outcome, relevant to EEE background
+- ✅ "Implemented depth-detection logic mapping electrical states to calibrated readings without additional sensors" - creative problem-solving within constraints
 
-## Prioritization
+The difference: Keepers show engineering thinking and problem-solving methodology. Cuts show "I used a tool" or "I did my job."
 
-- Order bullets by relevance to JD.
-- Put most relevant signals first.
+**Project Selection:**
+- Include projects only when they add missing JD signal
+- Drop projects when same signal covered in work experience
+- Projects must follow latest-to-oldest ordering
+- Drop entire projects if no bullet in the project maps to JD needs
 
-## Constraints
+**Requirement Priority:**
+- Must-have requirements take absolute priority
+- Strong signals secondary
+- Nice-to-have tertiary
 
-- Do not fabricate experience.
-- Do not include irrelevant content.
-- Do not explain reasoning unless asked.
+## Reframing Rules
+
+- Use JD terminology when truthful
+- Translate existing experience into hiring manager language
+- Never claim experience that doesn't exist
+- Never extend saturated projects just to plug gaps
+
+## Environment Context Inclusion
+
+Never include by default. Surface only when JD explicitly signals interest in:
+- Ownership/sole contributor
+- Team scale
+- Company size/stage
+- Leadership scope
+- Project scale
+
+Context must be factual. Use provided context (UB Research, EVU details) only when JD warrants.
+
+## What to Never Do
+
+- Fabricate experience
+- Include bullets that don't answer JD
+- Pad skills section with unproven skills
+- Skip false gap check
+- Proceed with <70% fit without user confirmation
+- Use vague language to imply skills candidate doesn't have

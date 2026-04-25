@@ -1,59 +1,177 @@
 # Output Formatting
 
-## Inputs
+LaTeX compilation, validation, and PDF generation rules.
 
-Accept:
+## Header Format (Standard)
 
-- Final resume content.
-- Target output format.
-- Company name.
-- Role title.
-- Job ID when available.
-- Sanitized contact details.
+```
+Buffalo, NY | (716)465-8482 | email | LinkedIn | GitHub | Portfolio
+```
+
+Rules:
+- Location first (city, state)
+- Phone with parentheses around area code
+- Email as text link: `\href{mailto:email}{\underline{email}}`
+- LinkedIn as text link: `\href{url}{\underline{LinkedIn}}`
+- GitHub as text link: `\href{url}{\underline{GitHub}}`
+- Portfolio as text link: `\href{url}{\underline{Portfolio}}`
+- Separator: space | space between all elements
+
+**Flexibility:** Only deviate from standard format if user explicitly requests different layout for that instance.
+
+## Contact Information
+
+Load from `assets/contact-info.template.json` (mandatory input each session).
+
+Schema:
+```json
+{
+  "location": "Buffalo, NY",
+  "phone": "(716)465-8482",
+  "email": "vishal.m.muurugan@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/veeravaagu-murugan/",
+  "github": "https://github.com/Veeravaagu",
+  "portfolio": "https://veeravaagu-murugan.vercel.app/"
+}
+```
+
+Never proceed without this file.
+
+## Section Naming (Standard)
+
+- Education (not "EDUCATION" or "Academic Background")
+- Experience (not "EXPERIENCE" or "Work History")
+- Projects (not "Technical Projects" or "PROJECTS")
+- Technical Skills (not "SKILLS" or "Competencies")
+
+**Flexibility:** Only deviate if user explicitly requests different names for that instance.
+
+## Date Formatting
+
+- **Full month names:** September not Sep., February not Feb., December not Dec.
+- **Projects:** Year only (e.g., 2025)
+- **Ongoing roles:** Month Year -- Present (e.g., February 2026 -- Present)
+- **Completed roles:** Month Year -- Month Year (e.g., July 2021 -- May 2022)
+- **Education:** Month Year -- Month Year OR Month Year -- Expected Month Year
+
+## GPA Display
+
+- Only include if JD explicitly asks for GPA OR when building master resume
+- Format: "GPA: 3.43" on same line as degree, after semicolon
+- Example: "Master of Science, Computer Science; GPA: 3.43"
+
+## Ordering
+
+- **Work experience:** Latest to oldest (always)
+- **Projects:** Latest to oldest (always)
+- **Within each role:** Most relevant bullets to this specific JD first (see tailoring.md)
+
+## Project Headers
+
+- **Standard:** Project name only, no tech stack
+- **Format:** `\resumeProjectHeading{\textbf{Project Name}}{Year}`
+- Do NOT include "| tech, stack, list" after project name
+
+**Exception:** Only include tech stack if user explicitly requests it for that instance.
 
 ## LaTeX Template
 
-- Use `references/latex-template.tex` for LaTeX resume output.
-- Use `assets/contact-info.template.json` as the contact schema.
-- Do not insert private contact details unless user provides sanitized values.
-- Do not use old `/mnt/skills/user/job-search-2026` paths.
+Use `references/latex-template.tex` as base structure.
 
-## Validation
+## Compilation Process (Mandatory Steps)
 
-- Run `scripts/validate_latex.py` before compiling LaTeX.
-- Run `scripts/compile_resume.sh` to compile PDF output.
-- Compile twice.
-- Extract text with `pdftotext` after compiling.
-- Report validation failures with the exact failed check and required fix.
-- Do not bypass validation unless user explicitly asks for draft-only output.
+Execute in this exact order:
 
-## Page Breaks
+1. **Validate:** `python scripts/validate_latex.py filename.tex`
+2. **Compile twice:** `bash scripts/compile_resume.sh filename.tex`
+   - First pass: resolve references
+   - Second pass: stable output
+3. **Extract text:** `pdftotext filename.pdf -`
+4. **Verify (mandatory checks below)**
+5. **Fix issues, recompile if needed**
+6. **Only send after all checks pass**
 
-- Verify every page break position after text extraction.
-- New pages must start at a heading or subheading.
-- Do not allow page breaks mid-bullet.
-- If a break falls mid-content, force `\pagebreak` before the affected section and reopen with `\section{Section (continued)}`.
+## Mandatory Post-Compile Verification
 
-## Bullet Layout
+After pdftotext extraction, verify ALL of the following before sending:
 
-- Check for orphaned bullet markers after text extraction.
-- Do not ship bullets with marker on its own line.
-- Target max 2 lines per bullet.
-- Allow 3 lines only when compression would remove a specific metric, named technology, or before/after signal.
-- Never allow 4 lines.
+### 1. Page Breaks
+- New pages must start at heading or subheading, never mid-bullets
+- If break falls mid-content: force `\pagebreak` before section, reopen with `\section{Section (continued)}`
+- No heading orphaned from its bullets
 
-## Hyperlinks
+### 2. Line Count Per Bullet
+- Count lines for every bullet
+- Max 2 lines (mandatory)
+- If 3 lines: compress bullet, recompile
+- Never 4 lines
 
-- Verify email, LinkedIn, GitHub, and portfolio links when present.
-- Do not emit broken placeholder links in final output.
+### 3. Orphaned Bullet Check
+Scan for this pattern:
+```
+  •
+  [blank line]
+  [text on next line]
+```
+
+Root cause: bullet wraps to exactly 3 lines, LaTeX orphans marker.
+
+Fix: Shorten bullet until it sits cleanly on 2 lines, recompile.
+
+**A bullet with marker on separate line is layout failure - never ship it.**
+
+### 4. Ordering Verification
+- Work experience: latest role first
+- Projects: latest project first
+- No exceptions
+
+### 5. Skills Strict Index
+- Every skill listed appears in at least one bullet
+- No skills from master resume that aren't in selected bullets
+
+### 6. Hyperlinks
+- Verify email, LinkedIn, GitHub, portfolio links work
+- No broken placeholder links
+
+### 7. LaTeX Character Escaping
+- `<` becomes `$<$`
+- `>` becomes `$>$`
+- `%` becomes `\%`
+- `~` stays as `~` (tilde for approximation)
+- `&` becomes `\&`
 
 ## File Naming
 
-- Tailored resume: `Company - Role Title - JobID - Candidate Name.pdf` when Job ID is available.
-- Tailored resume without Job ID: `Company - Role Title - Candidate Name.pdf`.
-- Generic resume: `Candidate Name - Resume.pdf`.
+**Tailored resume with Job ID:**
+`Company - Role Title - JobID - Veeravaagu Murugan.pdf`
 
-## Output
+Example: `Xylem - Engineering Leadership Development Program - R47518 - Veeravaagu Murugan.pdf`
 
-- Return generated file path and validation status.
-- Do not send output until validation passes.
+**Tailored resume without Job ID:**
+`Company - Role Title - Veeravaagu Murugan.pdf`
+
+**Generic/Master resume:**
+`Veeravaagu Murugan - Resume.pdf`
+
+## Output Directory
+
+Always save final PDF to `/mnt/user-data/outputs/` with proper filename before presenting to user.
+
+## Validation Failures
+
+If validation fails:
+1. Report exact failed check
+2. State required fix
+3. Do not send output until validation passes
+
+No bypassing validation unless user explicitly requests draft-only output.
+
+## What to Never Do
+
+- Skip compile-twice step
+- Send PDF without running all verification checks
+- Include tech stack in project headers (unless user requests)
+- Use abbreviated month names
+- Include GPA when JD doesn't ask for it
+- Ship orphaned bullets
+- Ship 3+ line bullets without compressing
