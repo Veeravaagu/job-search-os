@@ -19,6 +19,7 @@ For each issue:
   - `bullet-writing.md`.
   - `tailoring.md`.
   - `master-resume-builder.md`.
+  - `external-learning.md`.
   - `output-formatting.md`.
 - Classify issue:
   - Rule violation.
