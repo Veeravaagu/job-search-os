@@ -1,140 +1,156 @@
-Update only skills/resume-os/contexts/resume-debugging.md.
+# Resume Debugging
 
-Goal:
-Integrate missing high-signal behaviors from the provided Claude version into the existing module.
+## Diagnosis Input
 
-Constraints:
-- Do NOT remove existing sections unless strictly redundant
-- Do NOT invent new rules
-- Only add behavior present in the provided Claude version
-- Preserve current structure and clarity
-- Keep instructions precise, detailed, and operational
+Accept:
 
-━━━━━━━━━━━━━━━━━━━
-ADD THE FOLLOWING SECTIONS / ENHANCEMENTS
-━━━━━━━━━━━━━━━━━━━
+- Bad resume output.
+- Weak bullet.
+- Failed tailored resume.
+- User complaint about tone, length, relevance, formatting, or missing signal.
+- Comparison between expected output and actual output.
 
-1. Severity Classification (add under Diagnosis Process)
+## Diagnosis Process
 
-Add:
+For each issue:
+
+- Identify violated rule from `stable-rules.md` or context modules.
+- Identify responsible module:
+  - `bullet-writing.md`.
+  - `tailoring.md`.
+  - `master-resume-builder.md`.
+  - `output-formatting.md`.
+- Classify issue:
+  - Rule violation.
+  - Missing rule.
+  - Conflicting rule.
+  - Insufficient data.
+  - Incorrect application.
 
 ## Severity Classification
 
 Classify each issue:
 
-- CRITICAL: fabricated metrics, missing core structure, 4+ line bullets
-- HIGH: storytelling, missing Y1/Y2, poor mapping to JD
-- MEDIUM: length violations, weak metrics, redundancy
-- LOW: minor formatting or phrasing issues
-
-━━━━━━━━━━━━━━━━━━━
-
-2. Diagnostic Self-Check (add under Diagnosis Process)
-
-Add:
+- CRITICAL: fabricated metrics, missing X/Y1/Y2, 4+ line bullets.
+- HIGH: storytelling language, missing measurable impact, weak JD mapping.
+- MEDIUM: length violations over 35 words, weak metrics, redundancy.
+- LOW: minor formatting or phrasing issues.
 
 ## Diagnostic Self-Check
 
-Before flagging an issue:
+Before flagging any issue:
 
 - Does the bullet still earn its place despite violation?
-- Would fixing it remove important signal?
+- Would fixing remove critical signal?
 - Is the violation worse than losing content?
 - Can it be reframed instead of removed?
 
-━━━━━━━━━━━━━━━━━━━
+## Bullet-Level Debugging
 
-3. Line and Length Validation (add under Resume-Level Debugging)
+When debugging a bullet:
 
-Add:
+- Validate X, Y1, Y2, and Z.
+- Check metric defensibility and uniqueness.
+- Check for storytelling language.
+- Check for multi-signal violation.
+- Check redundancy.
+- Check whether the bullet earns its place.
+- Rewrite only after diagnosing the failure.
 
-- Identify bullets exceeding 35 words
-- Identify bullets exceeding 2 lines
-- Flag only if it reduces clarity or signal density
+If user asks why a bullet was written a certain way, explain:
 
-━━━━━━━━━━━━━━━━━━━
+- X choice.
+- Y1 metric choice.
+- Y2 beneficiary/scope.
+- Z inclusion/exclusion.
 
-4. Bullet Reasoning Mode (add under Bullet-Level Debugging)
+## Resume-Level Debugging
 
-Add:
+When debugging a resume:
 
-If user asks why a bullet was written a certain way:
+- Validate JD coverage table completeness.
+- Ensure responsibilities and requirements are both covered.
+- Validate gap classification: Hard, Soft, False.
+- Validate fit threshold handling.
+- Validate relevance strictness: all bullets mapped.
+- Validate whether every bullet maps to the JD or master-resume purpose.
+- Validate skills traceability.
+- Validate ordering by relevance.
+- Validate latest-to-oldest ordering for work experience and projects.
+- Validate formatting constraints via `output-formatting.md`.
 
-Explain:
-- choice of X (what leads)
-- choice of Y1 metric
-- choice of Y2 beneficiary/scope
-- inclusion or exclusion of Z
+## Master Resume Audit
 
-━━━━━━━━━━━━━━━━━━━
-
-5. Side-by-Side Comparison (new section)
-
-## A/B Comparison
-
-- Generate Version A using stable rules
-- Generate Version B using experimental rules
-- Compare outputs at bullet level
-- Highlight differences
-- Save comparison if user requests
-
-━━━━━━━━━━━━━━━━━━━
-
-6. Pattern Learning (new section)
+- Count issues by severity.
+- Identify highest-impact fixes first.
+- Estimate effort to fix: low, medium, high.
+- Prioritize fixes affecting JD coverage and signal density.
 
 ## Pattern Detection
 
-- After multiple diagnoses, identify recurring issues
-- Suggest rule improvements only if pattern is consistent
-- Do not propose changes based on single instance
+- Identify recurring issues across multiple debug sessions.
+- Propose rule changes only when pattern repeats.
+- Do not change rules based on a single instance.
 
-━━━━━━━━━━━━━━━━━━━
+## A/B Comparison
 
-7. Gap-to-Project Workflow (new section)
+- Generate Version A using stable rules.
+- Generate Version B using experimental rules.
+- Compare at bullet level.
+- Highlight differences in:
+  - Structure.
+  - Metrics.
+  - Relevance.
+- Only persist comparison if user requests.
 
-## Gap-to-Project
+## Gap-to-Project Workflow
 
 If repeated hard gaps are detected:
 
-- Suggest a targeted project idea
-- Do not include it in resume until user confirms completion
+- Suggest targeted project idea.
+- Do not include in resume until user confirms completion.
 
-━━━━━━━━━━━━━━━━━━━
+## Rule Change Handling
 
-8. Master Resume Audit (add under Resume-Level Debugging)
+- Do not change stable rules directly.
+- Propose rule changes first.
+- Write accepted experimental changes to `experimental-rules.md`.
+- Promote rules to `stable-rules.md` only when user explicitly approves.
+- Log accepted rule changes in `rule-change-log.md`.
 
-Add:
+## External Advice Handling
 
-- Count issues by severity
-- Prioritize fixes
-- Estimate effort to fix
-- Suggest highest-impact improvements first
+When user provides recruiter article, post, video transcript, or advice:
 
-━━━━━━━━━━━━━━━━━━━
+- Extract only resume-relevant insights.
+- Compare advice against `stable-rules.md` and `experimental-rules.md`.
+- Classify advice:
+  - Supports existing rules.
+  - New rule candidate.
+  - Conflicts.
+  - Irrelevant.
+- Do not adopt automatically.
+- Ask before adding to `experimental-rules.md`.
 
-9. External Learning Output Format (enhance existing section)
+## Output
 
-Ensure output structure includes:
+Return:
 
-- Extracted insight
-- Relevance level (HIGH / MEDIUM / LOW)
-- Mapping (supports / conflicts / new)
-- Action (adopt / ignore / test)
+- Issue identified.
+- Violated or missing rule.
+- Responsible module.
+- Severity.
+- Proposed fix.
+- Revised bullet or section if applicable.
 
-━━━━━━━━━━━━━━━━━━━
+Do not:
 
-10. Archive / Tracking (minimal addition)
+- Rewrite full resume unless requested.
+- Explain generic resume theory.
 
-Add:
+## Constraints
 
-- Store A/B comparisons only when explicitly requested
-- Do not write to filesystem unless user confirms
-
-━━━━━━━━━━━━━━━━━━━
-
-Do NOT:
-- Add filesystem paths
-- Add implementation details (no bash commands)
-- Add explanations outside operational rules
-
-After editing, show the full updated resume-debugging.md.
+- Do not fabricate experience.
+- Do not invent rules.
+- Do not update stable rules without approval.
+- Do not bypass validation rules from `output-formatting.md`.
